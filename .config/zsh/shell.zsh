@@ -1,11 +1,14 @@
 # ─────────────────────────────────────────
 # History
 # ─────────────────────────────────────────
-HIST_STAMPS="dd/mm/yyyy"
 HISTFILE=~/.zsh_history
 HISTSIZE=50000
 SAVEHIST=$HISTSIZE
 setopt extended_history hist_expire_dups_first hist_ignore_dups hist_ignore_space hist_verify share_history
+
+history() {
+	builtin fc -l -t '%d/%m/%Y' "${@:-1}"
+}
 
 # ─────────────────────────────────────────
 # Set complete path
