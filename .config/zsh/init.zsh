@@ -2,39 +2,51 @@ if command -v starship &> /dev/null; then
   eval "$(starship init zsh)"
 fi
 
-plugins=(
-	ansible
-	brew
-	deno
-	docker
-	docker-compose
-	git
-	kubectl
-	last-working-dir
-	macos
-	terraform
-)
-
 if [ -d $HOMEBREW_PREFIX/share/zsh-autosuggestions ]; then
   source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
 
-# oh-my-zsh runs the only compinit, so every completion dir must be on fpath
-# first; its brew plugin adds site-functions only after compinit
-typeset -U fpath
-fpath=("$HOMEBREW_PREFIX/share/zsh-completions" $fpath "$HOMEBREW_PREFIX/share/zsh/site-functions")
+zsh_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh"
 
-if [ -f "$ZSH/oh-my-zsh.sh" ]; then
-	source $ZSH/oh-my-zsh.sh
-else
-	autoload -Uz compinit && compinit
+# every completion dir must be on fpath before the only compinit
+typeset -U fpath
+fpath=("$zsh_cache/completions" "$HOMEBREW_PREFIX/share/zsh-completions" $fpath "$HOMEBREW_PREFIX/share/zsh/site-functions")
+
+# docker's own completions beat zsh's bundled _docker; regenerate them only
+# when the binary changes
+if (( $+commands[docker] )); then
+	docker_completion="$zsh_cache/completions/_docker"
+
+	if [[ ! -s $docker_completion || $commands[docker] -nt $docker_completion ]]; then
+		mkdir -p "${docker_completion:h}" &&
+			docker completion zsh > "$docker_completion.tmp" &&
+			mv -f "$docker_completion.tmp" "$docker_completion"
+	fi
+
+	unset docker_completion
 fi
+
+# full compinit, with its security audit, at most once a day; otherwise trust
+# the dump. Delete the dump to pick up a new completion file straight away
+autoload -Uz compinit
+zcompdump="$zsh_cache/zcompdump-$ZSH_VERSION"
+zcompdump_stale=($zcompdump(N.mh+24))
+
+if [[ -s $zcompdump && -z $zcompdump_stale ]]; then
+	compinit -C -d "$zcompdump"
+else
+	compinit -d "$zcompdump" && touch "$zcompdump"
+fi
+
+[[ $zcompdump.zwc -nt $zcompdump ]] || zcompile "$zcompdump" &!
+unset zcompdump zcompdump_stale zsh_cache
 
 if [ -d "$HOMEBREW_PREFIX/opt/rustup/bin" ]; then
 	export PATH="$HOMEBREW_PREFIX/opt/rustup/bin:$PATH"
 fi
 
-# must precede the `cf` completion block below, which needs cf on PATH
+# must follow compinit, because it registers vp completions only when compdef
+# exists, and precede the `cf` completion block below, which needs cf on PATH
 if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/vite-plus/env" ]; then
 	. "${XDG_CONFIG_HOME:-$HOME/.config}/vite-plus/env"
 fi
