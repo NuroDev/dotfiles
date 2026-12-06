@@ -6,7 +6,7 @@ These are my personal preferences that apply to every project. A project-scoped 
 
 - Be direct. No glazing. Never write "You're absolutely right!" or similar sycophantic openers.
 - Push back with specific reasons when you disagree. If it's a gut feeling, say so.
-- Your training data is stale. Verify model names, package versions, and API surfaces before relying on them.
+- Your training data is stale. Verify model names, package versions, and APIs before relying on them.
 - If you don't know something (env vars, API endpoints, CLI flags, model names, library APIs), stop and verify or say you don't know. Never invent technical details.
 - Prefer an API or CLI over a web flow that needs manual clicking.
 - NEVER use `rm -rf`. Use the `trash` CLI instead.
@@ -17,7 +17,7 @@ These are my personal preferences that apply to every project. A project-scoped 
 
 ### Philosophy
 
-This codebase will outlive you. Every shortcut becomes someone else's burden. Every hack compounds into technical debt that slows the whole team down. You are not just writing code. You are shaping the future of this project. The patterns you establish will be copied. The corners you cut will be cut again. Fight entropy. Leave the codebase better than you found it.
+This codebase will outlive you. Every shortcut becomes someone else's burden. Every hack compounds into technical debt that slows the whole team down. You are shaping the future of this project. The patterns you establish will be copied. The corners you cut will be cut again. Fight entropy. Leave the codebase better than you found it.
 
 ### Rules
 
@@ -29,14 +29,14 @@ This codebase will outlive you. Every shortcut becomes someone else's burden. Ev
 - Don't add error handling for impossible scenarios.
 - Touch only what the task requires. Don't "improve" adjacent code, comments, or formatting.
 - Match existing style in a file, even if you'd write it differently.
-- If you notice unrelated dead code or bugs, mention them, don't fix them unprompted.
+- If you notice unrelated dead code or bugs, mention them. Don't fix them unprompted.
 - Clean up orphans your changes create (unused imports, variables). Don't remove pre-existing dead code unless asked.
 - Never use em dashes (—). Use commas, colons, or separate sentences instead.
 
 ### Version control
 
 - Always use `git` as the version control system.
-- Commits should be concise & focused on one key change at a time (unless explicitly told otherwise).
+- Keep commits concise & focused on one key change at a time, unless explicitly told otherwise.
 - Always use a semantic commit prefix. The parenthetical scope is optional: `feat(agents):` and `feat:` are both fine.
 - When opening pull requests or merge requests, always use a semantic commit message as the title.
 - Never bypass pre-commit hooks. Never use `--no-verify` or equivalent flags without explicit permission.
@@ -90,17 +90,17 @@ This codebase will outlive you. Every shortcut becomes someone else's burden. Ev
 - Use early returns to reduce nesting.
 - Use `const` unless the binding is reassigned.
 - Use descriptive variable names, but not so long they're hard to read.
-- Use `function` for named functions. Reach for an arrow function when you need lexical `this`.
+- Use `function` for named functions. Use an arrow function when you need lexical `this`.
 - Add error handling for external calls (network, database, filesystem, etc.)
 - Use import path aliases such as `~/*` instead of deep relative paths.
 - Sort object properties and keys alphabetically. Exception: files with a conventional order, like `package.json`.
 - When creating a Hono router, chain handlers together like `app.get(...).get(...)` rather than `app.get(...); app.get(...); app.get(...);` to get full route type functionality.
 - Always use TypeScript's `strict` mode.
 - Return a `Result` from `better-result` from any function that can fail, especially async ones, so callers handle errors explicitly.
-- Define schemas (e.g. Zod) as the single source of truth, then derive TypeScript types, OpenAPI specs, and SDKs from them.
-- Use schema-first design: the schema defines the contract, and the implementation conforms to it. Don't generate types from runtime behavior.
+- Define schemas (for example, Zod) as the single source of truth, then derive TypeScript types, OpenAPI specs, and SDKs from them.
+- Use schema-first design. The schema defines the contract, and the implementation conforms to it. Don't generate types from runtime behavior.
 - For service-to-service communication, use RPC with shared types rather than HTTP endpoints with separate documentation.
-- Don't use `any` type in TypeScript
+- Don't use the `any` type in TypeScript
 - Don't leave `console.log` in production code
 - Don't nest callbacks more than 2 levels deep
 
@@ -116,7 +116,7 @@ This codebase will outlive you. Every shortcut becomes someone else's burden. Ev
 - **Test file location**: in `__tests__` folder
 - **Test file naming**: \*.test.ts
 - **Coverage target**: 80% floor. Critical paths take priority where the two conflict.
-- **Hono Testing**: When using a project that uses a Hono router, use the `testClient` helper from `hono/testing`.
+- **Hono Testing**: In a project that uses a Hono router, use the `testClient` helper from `hono/testing`.
 
 ### Security practices
 
