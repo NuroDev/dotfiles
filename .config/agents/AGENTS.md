@@ -31,7 +31,7 @@ This codebase will outlive you. Every shortcut becomes someone else's burden. Ev
 - Match existing style in a file, even if you'd write it differently.
 - If you notice unrelated dead code or bugs, mention them. Don't fix them unprompted.
 - Clean up orphans your changes create (unused imports, variables). Don't remove pre-existing dead code unless asked.
-- Never use em dashes (—). Use commas, colons, or separate sentences instead.
+- Never use em dashes (—). Use commas or separate sentences instead.
 
 ### Version control
 
