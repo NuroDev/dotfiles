@@ -1,2 +1,2 @@
-# Fallback when no lock found
+# Fallback when ni finds no lockfile
 defaultAgent=pnpm
