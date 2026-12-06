@@ -2,6 +2,8 @@
 
 This directory holds one instruction doc and one set of skills for Claude Code. Content lives here; the symlinks and CLI registries that put it in place live in [`nurodev/config`](https://github.com/nurodev/config) under `config/agents.yml` and `tasks/agents.yml`.
 
+`config/agents.yml` in nurodev/config is the manifest. Every skill and plugin I use is listed there, and the playbook installs them. This repo holds only the skill files I own or vendor.
+
 ## What's tracked
 
 - **`AGENTS.md`** holds my global coding standards. It is the single source of truth; edit this file and nothing downstream of it.
@@ -17,6 +19,15 @@ Claude-only rules go in `.claude/CLAUDE.md` in this repo, below the import line.
 
 Claude Code loads user instructions (`~/.claude/CLAUDE.md`, and its imports) before project ones, and reads a project `AGENTS.md` when that project has no `CLAUDE.md` of its own.
 
+## Where each skill comes from
+
+| Source | Skills | Where the files live | How they get installed |
+| --- | --- | --- | --- |
+| Vendored | `apple-design`, `break-ui`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
+| Generated | `rex` | `skills/rex` in this repo, written by `rex skill setup` (see [Generated skills](#generated-skills)) | The playbook symlinks it into `~/.claude/skills/` |
+| Claude plugin | pstack, cloudflare and the others in `claude_plugins` | The plugin's marketplace, never copied here | The playbook runs `claude plugin install` for each one |
+| Capy Drive mirror | pstack skills | Capy Drive user scope (`user-ben-dixon/skills`) | `make capy-skills` in nurodev/config generates them from a pinned cursor/plugins commit. Never edit them by hand |
+
 ## Vendored skills
 
 I copy these skills in rather than install them from a marketplace. Re-vendor by copying the upstream directory over the local one.
@@ -29,7 +40,7 @@ I copy these skills in rather than install them from a marketplace. Re-vendor by
 | `mobile-native` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | MIT, in the skill directory |
 
-`emilkowalski/skills` ships no `.claude-plugin/marketplace.json`, so there is no plugin to install. `npx skills add` is the other option, but it writes into `~/.claude/skills` itself and keeps its own lock file, which collides with the symlinks the playbook puts there. I vendored four of its twenty skills. `emil-design-eng` is the superset of the animation advice and the `animate*` / `review-animations` family restates it, while `animate-expo` and `write-swift` target React Native and Swift. The four `SKILL.md` files cross-reference skills that are not installed, so those pointers go nowhere.
+`emilkowalski/skills` ships no `.claude-plugin/marketplace.json`, so there is no plugin to install. I evaluated the `skills` CLI and Sentry's dotagents, and use neither, because each writes into `~/.claude/skills` itself and conflicts with the playbook's links. I vendored four of the repo's twenty skills. `emil-design-eng` is the superset of the animation advice and the `animate*` / `review-animations` family restates it, while `animate-expo` and `write-swift` target React Native and Swift. The four `SKILL.md` files cross-reference skills that are not installed, so those pointers go nowhere.
 
 Cloudflare's platform skills are not vendored. They come from the `cloudflare@cloudflare` plugin, declared in `config/agents.yml`, which also brings the Cloudflare API MCP server. Matt Pocock's skills are not vendored either. `mattpocock-skills@claude-plugins-official` carries all 27 of them and updates itself.
 
@@ -45,7 +56,7 @@ These skills come from a CLI rather than an upstream repo, so there is no commit
 
 `rex skill setup` also writes a `SessionStart` hook into `~/.claude/settings.json`, and `rex skill status` reports both halves. `config/agents.yml` declares the hook in `claude_settings`, so the playbook owns it. Keep that command string in step with the installed Rex, and re-run setup here only to regenerate the stub.
 
-Because the skill is symlinked out of this repo, `rex skill setup` writes *through* the symlink and dirties the working tree. That is the intended refresh path, not a bug. It recognises its own stub by `metadata.rex-stub` and leaves a foreign skill of the same name alone.
+Because the skill is symlinked out of this repo, `rex skill setup` writes *through* the symlink and dirties the working tree. That is the intended refresh path, not a bug. It recognises its own stub by `metadata.rex-stub` and leaves a foreign skill of the same name alone. It also writes a second copy to `~/.agents/skills/rex`, which is a real directory outside this repo that the playbook does not manage.
 
 The playbook does not provision the Rex app or its `rex` binary, so a fresh machine has the skill without the CLI. The hook no-ops safely (`|| true`); the skill does not.
 
