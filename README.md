@@ -2,11 +2,11 @@
 
 My own implementation / fork of [Jeff Geerling's dotfiles](https://github.com/geerlingguy/dotfiles) that I use to configure my own macOS systems.
 
-The idea of my configuration files is that they are designed to be "relatively simple" & minimal. However, at the same time offer me a number of productivity enhancements that I have found useful over the years.
+I keep my configuration files "relatively simple" & minimal. They still include the productivity tweaks I have found useful over the years.
 
-`main` is macOS-only for now. My old Linux setup lives on the `omarchy` branch (no longer kept up to date), & the `cloudflare` branch is a copy of `main` with a few extra tweaks for my work machine.
+`main` is macOS-only for now. My old Linux setup lives on the `omarchy` branch, which I no longer update. The `cloudflare` branch is a copy of `main` with a few extra tweaks for my work machine.
 
-## 📂 What's in here
+## What's in here
 
 | Path | Configures |
 | --- | --- |
@@ -26,13 +26,13 @@ The idea of my configuration files is that they are designed to be "relatively s
 | `.config/starship.toml` | Starship prompt |
 | `.config/zsh/` | zsh history, `PATH`, env vars, plugins, functions & per-tool aliases |
 
-## 🔧 Configure
+## Configure
 
-This repository mirrors my `$HOME` directory, so every file here lives at the same path under `~` (e.g. `.config/ghostty/config` ends up at `~/.config/ghostty/config`). There's no install script in here: it is designed to be used with my [`nurodev/config`](https://github.com/nurodev/config) repository, a playbook that sets up & configures a brand new macOS system and symlinks these files into place.
+This repository mirrors my `$HOME` directory, so every file here lives at the same path under `~`. For example, `.config/ghostty/config` ends up at `~/.config/ghostty/config`. There's no install script in here. Instead, my [`nurodev/config`](https://github.com/nurodev/config) repository is a playbook that sets up & configures a brand new macOS system and symlinks these files into place.
 
 > [!NOTE]
-> `.gitignore` isn't just for this repo. `.gitconfig` sets it as git's global `core.excludesfile`, so anything added to it is ignored in every repo on the machine.
+> `.gitignore` isn't just for this repo. `.gitconfig` sets it as git's global `core.excludesfile`, so git ignores anything added to it in every repo on the machine.
 
-## 🤖 Agents
+## Agents
 
 My agent instructions & skills live in `.config/agents/`. See [`.config/agents/README.md`](.config/agents/README.md) for what's in there & how it's wired up.
