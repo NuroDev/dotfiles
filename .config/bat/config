@@ -1,4 +1,4 @@
-# Disable automatic paging (Print the whole file in one go, like cat):
+# Disable automatic paging and print the whole file in one go, like cat:
 --paging=never
 
 # Print in plain style, with no decorations
