@@ -2,7 +2,7 @@
 
 This directory holds one instruction doc and one set of skills for Claude Code. Content lives here; the symlinks and CLI registries that put it in place live in [`nurodev/config`](https://github.com/nurodev/config) under `config/agents.yml` and `tasks/agents.yml`.
 
-`config/agents.yml` in nurodev/config is the manifest. Every skill and plugin I use is listed there, and the playbook installs them. This repo holds only the skill files I own or vendor.
+`config/agents.yml` in nurodev/config lists the skills and plugins the playbook puts in place. The playbook symlinks each skill named in `agent_skills` from `skills/` here into `~/.claude/skills/`, and runs `claude plugin install` for each plugin in `claude_plugins`. It does not fetch or pin third-party skills, so this repo holds the skill files I own or vendor, and I update vendored copies by hand. The Capy Drive copy of pstack is not in that file.
 
 ## What's tracked
 
@@ -26,7 +26,7 @@ Claude Code loads user instructions (`~/.claude/CLAUDE.md`, and its imports) bef
 | Vendored | `apple-design`, `break-ui`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
 | Generated | `rex` | `skills/rex` in this repo, written by `rex skill setup` (see [Generated skills](#generated-skills)) | The playbook symlinks it into `~/.claude/skills/` |
 | Claude plugin | pstack, cloudflare and the others in `claude_plugins` | The plugin's marketplace, never copied here | The playbook runs `claude plugin install` for each one |
-| Capy Drive mirror | pstack skills | Capy Drive user scope (`user-ben-dixon/skills`) | `make capy-skills` in nurodev/config generates them from a pinned cursor/plugins commit. Never edit them by hand |
+| Capy Drive copy | pstack skills | Capy Drive user scope (`user-ben-dixon/skills`) | Nothing installs them. I copy and update them by hand, and no playbook step or make target manages them |
 
 ## Vendored skills
 
