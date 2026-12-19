@@ -22,8 +22,3 @@ export EDITOR="code --wait"
 # npm: @antfu/ni
 # ─────────────────────────────────────────
 export NI_CONFIG_FILE="$HOME/.nirc"
-
-# ─────────────────────────────────────────
-# oh-my-zsh
-# ─────────────────────────────────────────
-export ZSH=~/.oh-my-zsh
