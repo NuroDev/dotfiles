@@ -46,6 +46,31 @@ if [ -f "$cf_completion" ]; then
 fi
 unset cf_completion
 
+# pnpm's script is a stub that asks `pnpm completion-server` on each TAB, but
+# the stub itself changes between pnpm versions. Source the cached copy and
+# refresh it in the background when missing or a day old, so startup never
+# waits on pnpm. It runs from / so a project's pinned pnpm doesn't write it
+if (( $+commands[pnpm] )); then
+	pnpm_completion="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/pnpm-completion.zsh"
+	pnpm_completion_stale=($pnpm_completion(N.mh+24))
+
+	if [[ -s $pnpm_completion ]]; then
+		source "$pnpm_completion"
+	fi
+
+	if [[ ! -s $pnpm_completion || -n $pnpm_completion_stale ]]; then
+		(
+			script="$(builtin cd -q / && pnpm completion zsh)" &&
+				[[ -n $script ]] &&
+				mkdir -p "${pnpm_completion:h}" &&
+				print -r -- "$script" > "$pnpm_completion.$$" &&
+				mv -f "$pnpm_completion.$$" "$pnpm_completion"
+		) &> /dev/null &!
+	fi
+
+	unset pnpm_completion pnpm_completion_stale
+fi
+
 if (( $+commands[rex] )); then
 	source <(rex completion zsh)
 fi
