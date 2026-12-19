@@ -23,7 +23,7 @@ Claude Code loads user instructions (`~/.claude/CLAUDE.md`, and its imports) bef
 
 | Source | Skills | Where the files live | How they get installed |
 | --- | --- | --- | --- |
-| Vendored | `anatomy`, `apple-design`, `break-ui`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
+| Vendored | `anatomy`, `apple-design`, `break-ui`, `dimensional-icons`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
 | Generated | `rex` | `skills/rex` in this repo, written by `rex skill setup` (see [Generated skills](#generated-skills)) | The playbook symlinks it into `~/.claude/skills/` |
 | Claude plugin | pstack, cloudflare and the others in `claude_plugins` | The plugin's marketplace, never copied here | The playbook runs `claude plugin install` for each one |
 | Capy Drive copy | pstack skills | Capy Drive user scope (`user-ben-dixon/skills`) | Nothing installs them. I copy and update them by hand, and no playbook step or make target manages them |
@@ -37,6 +37,7 @@ I copy these skills in rather than install them from a marketplace. Re-vendor by
 | `anatomy` | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | `1482e84` | MIT, in the skill directory |
 | `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
 | `break-ui` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
+| `dimensional-icons` | [batuhankarasakal/Skills](https://github.com/batuhankarasakal/Skills) | `1d9d526` | MIT, in the skill directory |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
 | `mobile-native` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
 | `security-audit` | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | `c1c8a8c` | MIT, in the skill directory |
