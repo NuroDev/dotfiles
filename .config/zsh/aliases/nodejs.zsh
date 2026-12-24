@@ -8,6 +8,7 @@ alias nrf='nr format'
 alias nrl='nr lint'
 alias nrs='nr start'
 alias nrt='nr test'
+alias nrtc='nr test:coverage'
 
 alias vpb="vp build"
 alias vpc="vp check"
