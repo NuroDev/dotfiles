@@ -62,9 +62,6 @@ defaults write NSGlobalDomain ApplePressAndHoldEnabled -bool false
 # Disable auto-correct
 defaults write NSGlobalDomain NSAutomaticSpellingCorrectionEnabled -bool false
 
-# Disable natural scrolling
-defaults write -g com.apple.swipescrolldirection -bool false
-
 ###############################################################################
 # Screen                                                                      #
 ###############################################################################
