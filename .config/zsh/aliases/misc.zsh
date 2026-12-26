@@ -5,6 +5,7 @@ alias dotenv='export $(cat .env 2>/dev/null | grep -v "^#" | xargs)'
 alias exot="exit"
 alias flush-dns="sudo dscacheutil -flushcache; sudo killall -HUP mDNSResponder"
 alias home="~"
+alias http="xh"
 alias json="jq"
 alias localip="ipconfig getifaddr en0"
 alias ls="lsd -l"
