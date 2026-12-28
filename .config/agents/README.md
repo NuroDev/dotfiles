@@ -23,7 +23,7 @@ Claude Code loads user instructions (`~/.claude/CLAUDE.md`, and its imports) bef
 
 | Source | Skills | Where the files live | How they get installed |
 | --- | --- | --- | --- |
-| Vendored | `anatomy`, `apple-design`, `break-ui`, `dimensional-icons`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
+| Vendored | `anatomy`, `apple-design`, `asd-ste100`, `break-ui`, `dimensional-icons`, `emil-design-eng`, `mobile-native`, `security-audit` | `skills/` in this repo, copied from upstream with a pin (see [Vendored skills](#vendored-skills)) | The playbook symlinks each one into `~/.claude/skills/` |
 | Generated | `rex` | `skills/rex` in this repo, written by `rex skill setup` (see [Generated skills](#generated-skills)) | The playbook symlinks it into `~/.claude/skills/` |
 | Claude plugin | pstack, cloudflare and the others in `claude_plugins` | The plugin's marketplace, never copied here | The playbook runs `claude plugin install` for each one |
 | Capy Drive copy | pstack skills | Capy Drive user scope (`user-ben-dixon/skills`) | Nothing installs them. I copy and update them by hand, and no playbook step or make target manages them |
@@ -36,6 +36,7 @@ I copy these skills in rather than install them from a marketplace. Re-vendor by
 | --- | --- | --- | --- |
 | `anatomy` | [wheresryan22/anatomy](https://github.com/wheresryan22/anatomy) | `1482e84` | MIT, in the skill directory |
 | `apple-design` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
+| `asd-ste100` | [danyuchn/asd-ste100-skill](https://github.com/danyuchn/asd-ste100-skill) | `d0840dc` | MIT, in the skill directory |
 | `break-ui` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
 | `dimensional-icons` | [batuhankarasakal/Skills](https://github.com/batuhankarasakal/Skills) | `1d9d526` | MIT, in the skill directory |
 | `emil-design-eng` | [emilkowalski/skills](https://github.com/emilkowalski/skills) | `64eb3de` | MIT, in the skill directory |
@@ -45,6 +46,8 @@ I copy these skills in rather than install them from a marketplace. Re-vendor by
 `emilkowalski/skills` ships no `.claude-plugin/marketplace.json`, so there is no plugin to install. I evaluated the `skills` CLI and Sentry's dotagents, and use neither, because each writes into `~/.claude/skills` itself and conflicts with the playbook's links. I vendored four of the repo's twenty skills. `emil-design-eng` is the superset of the animation advice and the `animate*` / `review-animations` family restates it, while `animate-expo` and `write-swift` target React Native and Swift. The four `SKILL.md` files cross-reference skills that are not installed, so those pointers go nowhere.
 
 `anatomy` is the whole upstream repo, because the repo root is the skill. I left out the files only the repo uses: `README.md` and the other community docs, `.github/`, `.gitattributes`, `.gitignore`, `agents/openai.yaml`, `evals/`, `tests/` and the `scripts/*.test.mjs` regression tests. Re-vendor with the same exclusions. The example pages and PDFs stay in, because `SKILL.md` sends the agent to the examples, and their builds rewrite the committed pages when the PDFs are missing.
+
+`asd-ste100` is also a whole upstream repo. I left out `README.md` and `.claude-plugin/`. Re-vendor with the same exclusions. Upstream also ships as a Claude Code plugin, but I vendor it so that the version stays pinned.
 
 Cloudflare's platform skills are not vendored. They come from the `cloudflare@cloudflare` plugin, declared in `config/agents.yml`, which also brings the Cloudflare API MCP server. Matt Pocock's skills are not vendored either. `mattpocock-skills@claude-plugins-official` carries all 27 of them and updates itself.
 
